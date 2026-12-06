@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { MessageSquare, Phone } from 'lucide-react'
 import { COMPANY_INFO } from './data/siteData'
 import { LanguageProvider } from './context/LanguageContext'
@@ -18,6 +18,20 @@ const Solar3DViewer = lazy(() => import('./components/Solar3DViewer'))
 
 export default function App() {
   const [preselectedPlan, setPreselectedPlan] = useState(null)
+
+  useEffect(() => {
+    const defaultTitle = document.title
+    const onVisibility = () => {
+      document.title = document.hidden
+        ? '⚡ FutureVolt | Free Rooftop Solar Survey'
+        : defaultTitle
+    }
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility)
+      document.title = defaultTitle
+    }
+  }, [])
 
   const handleSelectPlan = ({ capacity, monthlyBill, estimatedKw }) => {
     setPreselectedPlan({
