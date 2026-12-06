@@ -2457,6 +2457,450 @@ footer {
   font-weight: 600;
 }
 
+/* Trust Guarantee Strip */
+.trust-guarantee-strip {
+  position: relative;
+  z-index: 3;
+  background: linear-gradient(90deg, rgba(4, 24, 17, 0.94) 0%, rgba(6, 36, 26, 0.92) 50%, rgba(4, 29, 56, 0.94) 100%);
+  border-top: 1px solid rgba(52, 211, 153, 0.24);
+  border-bottom: 1px solid rgba(52, 211, 153, 0.24);
+  padding: 16px 0;
+}
+
+.trust-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.trust-strip-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(52, 211, 153, 0.18);
+}
+
+.trust-strip-icon {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(251, 191, 36, 0.2));
+  color: var(--solar-gold);
+}
+
+.trust-strip-item strong {
+  display: block;
+  font-size: 0.88rem;
+  color: #ffffff;
+}
+
+.trust-strip-item span {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+/* Interactive 3D Rooftop Solar Lab (Three.js) */
+.viewer-3d-shell {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 22px;
+  padding: 18px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(155deg, rgba(8, 30, 22, 0.72), rgba(4, 18, 28, 0.84));
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  backdrop-filter: blur(22px);
+  box-shadow: var(--shadow-lg);
+}
+
+.viewer-3d-stage-wrap {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(52, 211, 153, 0.24);
+  background: #041612;
+  min-height: 410px;
+}
+
+.viewer-3d-canvas-host {
+  width: 100%;
+  height: 410px;
+  cursor: grab;
+}
+
+.viewer-3d-canvas-host:active {
+  cursor: grabbing;
+}
+
+.viewer-3d-hud-top {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.viewer-hud-badge,
+.viewer-hud-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(3, 15, 11, 0.78);
+  border: 1px solid rgba(52, 211, 153, 0.34);
+  color: var(--eco-mint);
+  font-size: 0.75rem;
+  font-weight: 700;
+  backdrop-filter: blur(10px);
+}
+
+.viewer-hud-btn {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.viewer-hud-btn.active {
+  border-color: var(--solar-gold);
+  color: var(--solar-gold);
+}
+
+.viewer-3d-controls {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 4px;
+}
+
+.viewer-control-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.viewer-control-label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--solar-gold);
+}
+
+.viewer-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.viewer-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(52, 211, 153, 0.26);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.79rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.viewer-pill-btn:hover {
+  border-color: var(--solar-gold);
+  color: #ffffff;
+}
+
+.viewer-pill-btn.active {
+  background: linear-gradient(135deg, var(--eco-emerald), var(--brand-blue-deep));
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
+}
+
+.viewer-part-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  font-size: 0.84rem;
+  color: #e6fbf1;
+  line-height: 1.5;
+}
+
+.viewer-part-callout svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Estimator Segment Toggle & 25-Year ROI Chart */
+.segment-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(52, 211, 153, 0.22);
+  margin-bottom: 16px;
+}
+
+.segment-btn {
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.segment-btn.active {
+  background: linear-gradient(135deg, var(--eco-emerald), var(--brand-blue-deep));
+  color: #ffffff;
+}
+
+.roi-chart-card {
+  padding: 14px 16px 10px;
+  border-radius: 16px;
+  background: rgba(4, 19, 14, 0.72);
+  border: 1px solid rgba(52, 211, 153, 0.26);
+  backdrop-filter: blur(14px);
+}
+
+.roi-chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--eco-mint);
+}
+
+.roi-chart-badge {
+  color: var(--solar-gold);
+  background: rgba(251, 191, 36, 0.14);
+  border: 1px solid rgba(251, 191, 36, 0.34);
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+}
+
+.roi-svg-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Local Proof Bill Comparison Cards */
+.proof-section-sub {
+  margin-top: 32px;
+}
+
+.proof-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  color: #ffffff;
+  margin-bottom: 14px;
+}
+
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.proof-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(7, 29, 22, 0.65);
+  border: 1px solid rgba(52, 211, 153, 0.24);
+  backdrop-filter: blur(14px);
+}
+
+.proof-meta strong {
+  display: block;
+  font-size: 0.92rem;
+  color: #ffffff;
+}
+
+.proof-meta span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.proof-bill-compare {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+}
+
+.bill-before {
+  color: #fca5a5;
+  text-decoration: line-through;
+  font-size: 0.9rem;
+}
+
+.bill-after {
+  color: #34d399;
+  font-size: 1.08rem;
+}
+
+.proof-badge {
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+/* Contact Survey Slots & Bill Upload */
+.survey-slot-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.slot-pill-btn {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.slot-pill-btn.active {
+  background: linear-gradient(135deg, var(--solar-amber), var(--solar-gold));
+  color: #061811;
+  border-color: transparent;
+}
+
+.bill-upload-dropzone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 1.5px dashed rgba(52, 211, 153, 0.42);
+  background: rgba(16, 185, 129, 0.08);
+  color: var(--eco-mint);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.bill-upload-dropzone:hover {
+  border-color: var(--solar-gold);
+  background: rgba(16, 185, 129, 0.14);
+}
+
+.sr-only-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.bill-attached-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.36);
+}
+
+.bill-thumb {
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.bill-pdf-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: rgba(251, 191, 36, 0.15);
+  flex-shrink: 0;
+}
+
+.bill-file-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.bill-file-meta strong {
+  display: block;
+  font-size: 0.8rem;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bill-file-meta small {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  line-height: 1.35;
+}
+
+.bill-remove-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fca5a5;
+  border-radius: 8px;
+  padding: 6px;
+  cursor: pointer;
+}
+
 /* Mobile Sticky Bottom Quick Bar (Dark Glass) */
 .mobile-sticky-bar {
   display: none;
@@ -2480,7 +2924,16 @@ footer {
   .company-grid,
   .contact-box,
   .footer-grid,
-  .partners-panel {
+  .partners-panel,
+  .viewer-3d-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .trust-strip-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .proof-grid {
     grid-template-columns: 1fr;
   }
 
@@ -2499,14 +2952,18 @@ footer {
   }
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1180px) {
   .top-email-link {
     display: none;
   }
 
+  .nav-links {
+    gap: 2px;
+  }
+
   .nav-links a {
-    padding: 6px 9px;
-    font-size: 0.81rem;
+    padding: 6px 8px;
+    font-size: 0.79rem;
   }
 }
 
@@ -2676,8 +3133,15 @@ footer {
 
   .features-grid,
   .gallery-grid,
-  .form-grid {
+  .form-grid,
+  .trust-strip-grid {
     grid-template-columns: 1fr;
+  }
+
+  .viewer-3d-stage-wrap,
+  .viewer-3d-canvas-host {
+    min-height: 310px;
+    height: 310px;
   }
 
   .estimator-card {

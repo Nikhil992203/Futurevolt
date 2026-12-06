@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { ArrowRight, Award, Phone, Sun } from 'lucide-react'
 import { COMPANY_INFO, HERO_MEDIA, HERO_STATS } from '../data/siteData'
+import { useLanguage } from '../context/LanguageContext'
 import { AnimatedNumber, TiltGlassCard, WaveImage3D } from './ReactivePrimitives'
 
 export default function Hero() {
+  const { t } = useLanguage()
   const [sunHours, setSunHours] = useState(82)
 
   const liveWatts = Math.round(3000 * (sunHours / 100) * 0.94)
@@ -36,9 +38,7 @@ export default function Hero() {
               />
             </div>
             <div className="hero-govt-copy">
-              <span className="hero-subsidy-pill">
-                {COMPANY_INFO.subsidyTitle} • PM Surya Ghar Yojana
-              </span>
+              <span className="hero-subsidy-pill">{t.hero.subsidyBanner}</span>
               <div className="eyebrow-govt">
                 <Award size={15} color="#082016" />
                 <span>{COMPANY_INFO.credentials}</span>
@@ -47,23 +47,21 @@ export default function Hero() {
           </div>
 
           <h1 className="hero-title">
-            Power Your Home With <span className="accent-gold">Pure Sunshine</span> &amp; Precision Solar
+            {t.hero.titleStart}{' '}
+            <span className="accent-gold">{t.hero.titleGold}</span>{' '}
+            {t.hero.titleEnd}
           </h1>
 
-          <p className="hero-desc">
-            {COMPANY_INFO.companyName} ({COMPANY_INFO.credentialsShort}, Malkapur) delivers
-            Tier-1 rooftop solar, ACDB + DCDB safety, anti-rust GI structures, copper earthing,
-            and solid cement-block installations across Maharashtra.
-          </p>
+          <p className="hero-desc">{t.hero.desc}</p>
 
           <div className="hero-cta">
             <a href="#contact" className="btn btn-solar">
-              Book Free Rooftop Survey
+              {t.hero.ctaBook}
               <ArrowRight size={17} />
             </a>
             <a href={`tel:${COMPANY_INFO.contact}`} className="btn btn-glass">
               <Phone size={16} />
-              Call {COMPANY_INFO.contact}
+              {t.hero.ctaCall} {COMPANY_INFO.contact}
             </a>
           </div>
 
@@ -94,7 +92,7 @@ export default function Hero() {
             <div className="telemetry-top">
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                 <Sun size={14} color="#fbbf24" />
-                Live 3 kW Output ({sunHours}% Sun)
+                {t.hero.liveSim} ({sunHours}% {t.hero.sunWord})
               </span>
               <span className="telemetry-value">
                 <AnimatedNumber value={liveWatts} /> W • {dailyUnits} kWh/day
@@ -113,8 +111,8 @@ export default function Hero() {
 
           <div className="hero-glass-footer">
             <div>
-              <small>Home Rooftop Fitting</small>
-              <strong>Cement Blocks + Grip Clamps + Anti-Rust</strong>
+              <small>{t.hero.footerSmall}</small>
+              <strong>{t.hero.footerStrong}</strong>
             </div>
             <span className="badge-pill-solar">PIN {COMPANY_INFO.pinCode}</span>
           </div>

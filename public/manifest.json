@@ -1,0 +1,16 @@
+{
+  "name": "Future Volt Enterprises — Solar & Electrical",
+  "short_name": "FutureVolt",
+  "description": "Government Licensed Solar Rooftop Specialist & Electrical Contractor in Malkapur, Maharashtra.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#030d0a",
+  "theme_color": "#04150f",
+  "icons": [
+    {
+      "src": "./favicon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

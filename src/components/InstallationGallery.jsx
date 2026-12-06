@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react'
 import { GALLERY_ITEMS } from '../data/siteData'
+import { useLanguage } from '../context/LanguageContext'
 import { RevealBlock, TiltGlassCard, WaveImage3D } from './ReactivePrimitives'
 
 export default function InstallationGallery() {
+  const { t } = useLanguage()
   const [activeIndex, setActiveIndex] = useState(null)
   const activeItem = activeIndex !== null ? GALLERY_ITEMS[activeIndex] : null
 
@@ -26,8 +28,8 @@ export default function InstallationGallery() {
     <section id="gallery" className="section section-sunlit-ivory">
       <div className="container">
         <RevealBlock className="section-header">
-          <span className="section-kicker">Workmanship Showcase</span>
-          <h2 className="section-title">Rooftop Fittings &amp; Control Setup</h2>
+          <span className="section-kicker">{t.gallery.kicker}</span>
+          <h2 className="section-title">{t.gallery.title}</h2>
         </RevealBlock>
 
         <div className="gallery-grid">

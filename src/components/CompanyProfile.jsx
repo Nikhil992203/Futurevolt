@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { Check, Copy, ExternalLink, MapPin } from 'lucide-react'
 import { COMPANY_INFO, PROCESS_STEPS } from '../data/siteData'
+import { useLanguage } from '../context/LanguageContext'
 import { RevealBlock, TiltGlassCard } from './ReactivePrimitives'
 
 export default function CompanyProfile() {
+  const { t } = useLanguage()
   const [copiedKey, setCopiedKey] = useState(null)
 
   const handleCopy = (key, value) => {
@@ -17,10 +19,8 @@ export default function CompanyProfile() {
     <section id="about" className="section section-nature-mint">
       <div className="container">
         <RevealBlock className="section-header">
-          <span className="section-kicker">Company Profile &amp; Process</span>
-          <h2 className="section-title">
-            Trusted Solar Partner at Chaitanywadi, Malkapur
-          </h2>
+          <span className="section-kicker">{t.about.kicker}</span>
+          <h2 className="section-title">{t.about.title}</h2>
         </RevealBlock>
 
         <div className="company-grid">
@@ -33,19 +33,19 @@ export default function CompanyProfile() {
               <table className="details-table">
                 <tbody>
                   <tr>
-                    <th>Credentials</th>
+                    <th>{t.about.credentials}</th>
                     <td>{COMPANY_INFO.credentials}</td>
                   </tr>
                   <tr>
-                    <th>Subsidy</th>
+                    <th>{t.about.subsidy}</th>
                     <td>{COMPANY_INFO.subsidyDetail}</td>
                   </tr>
                   <tr>
-                    <th>Office</th>
+                    <th>{t.about.office}</th>
                     <td>{COMPANY_INFO.addressLine}</td>
                   </tr>
                   <tr>
-                    <th>Contact</th>
+                    <th>{t.about.contact}</th>
                     <td>
                       <a href={`tel:${COMPANY_INFO.contact}`}>{COMPANY_INFO.contact}</a>
                       <button
@@ -54,12 +54,12 @@ export default function CompanyProfile() {
                         onClick={() => handleCopy('phone', COMPANY_INFO.contact)}
                       >
                         {copiedKey === 'phone' ? <Check size={12} /> : <Copy size={12} />}
-                        {copiedKey === 'phone' ? 'Copied' : 'Copy'}
+                        {copiedKey === 'phone' ? t.about.copied : t.about.copy}
                       </button>
                     </td>
                   </tr>
                   <tr>
-                    <th>Email</th>
+                    <th>{t.about.email}</th>
                     <td>
                       <a href={`mailto:${COMPANY_INFO.email}`}>{COMPANY_INFO.email}</a>
                       <button
@@ -68,12 +68,12 @@ export default function CompanyProfile() {
                         onClick={() => handleCopy('email', COMPANY_INFO.email)}
                       >
                         {copiedKey === 'email' ? <Check size={12} /> : <Copy size={12} />}
-                        {copiedKey === 'email' ? 'Copied' : 'Copy'}
+                        {copiedKey === 'email' ? t.about.copied : t.about.copy}
                       </button>
                     </td>
                   </tr>
                   <tr>
-                    <th>LinkedIn</th>
+                    <th>{t.about.linkedin}</th>
                     <td>
                       <a
                         href={COMPANY_INFO.linkedinUrl}
@@ -98,7 +98,7 @@ export default function CompanyProfile() {
                   rel="noopener noreferrer"
                   className="btn btn-outline btn-sm"
                 >
-                  Google Maps
+                  {t.about.maps}
                   <ExternalLink size={14} />
                 </a>
               </div>

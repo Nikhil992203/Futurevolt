@@ -1,23 +1,26 @@
 import { useEffect, useState } from 'react'
 import { Award, Mail, MapPin, Menu, Phone, X } from 'lucide-react'
 import { COMPANY_INFO } from '../data/siteData'
+import { useLanguage } from '../context/LanguageContext'
 import BrandLogo from './BrandLogo'
 import GoogleTranslateButton, { GoogleTranslateMount } from './GoogleTranslateButton'
 
-const NAV_ITEMS = [
-  { id: 'solutions', label: 'Solutions' },
-  { id: 'components', label: '10-Point Specs' },
-  { id: 'estimator', label: 'Savings' },
-  { id: 'gallery', label: 'Gallery' },
-  { id: 'about', label: 'Company Info' },
-  { id: 'contact', label: 'Contact' },
-]
-
 export default function Navbar() {
+  const { t } = useLanguage()
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [scrollProgress, setScrollProgress] = useState(0)
-  const [activeSection, setActiveSection] = useState('solutions')
+  const [activeSection, setActiveSection] = useState('model3d')
+
+  const navItems = [
+    { id: 'model3d', label: t.nav.model3d },
+    { id: 'estimator', label: t.nav.estimator },
+    { id: 'solutions', label: t.nav.solutions },
+    { id: 'components', label: t.nav.specs },
+    { id: 'gallery', label: t.nav.gallery },
+    { id: 'about', label: t.nav.about },
+    { id: 'contact', label: t.nav.contact },
+  ]
 
   useEffect(() => {
     const onScroll = () => {
@@ -33,7 +36,7 @@ export default function Navbar() {
   }, [])
 
   useEffect(() => {
-    const sectionIds = NAV_ITEMS.map((item) => item.id)
+    const sectionIds = ['model3d', 'estimator', 'solutions', 'components', 'gallery', 'about', 'contact']
     const observers = []
 
     sectionIds.forEach((id) => {
@@ -70,7 +73,7 @@ export default function Navbar() {
               />
             </span>
             <div className="top-credential-text">
-              <span className="top-subsidy-tag">{COMPANY_INFO.subsidyTitle}</span>
+              <span className="top-subsidy-tag">{t.hero.subsidyTag}</span>
               <span className="top-credential-pill">
                 <Award size={13} color="#fbbf24" />
                 <span>{COMPANY_INFO.credentials}</span>
@@ -107,7 +110,7 @@ export default function Navbar() {
           </a>
 
           <nav className="nav-links" aria-label="Main navigation">
-            {NAV_ITEMS.map((item) => (
+            {navItems.map((item) => (
               <a
                 key={item.id}
                 href={`#${item.id}`}
@@ -148,19 +151,18 @@ export default function Navbar() {
         </div>
 
         <div className={`mobile-menu ${menuOpen ? 'open' : ''}`}>
-          <a href="#solutions" onClick={handleLinkClick}>Solutions &amp; Protection</a>
-          <a href="#components" onClick={handleLinkClick}>Complete 10-Point Specs</a>
-          <a href="#estimator" onClick={handleLinkClick}>Solar Savings Calculator</a>
-          <a href="#gallery" onClick={handleLinkClick}>Rooftop Solar Fittings</a>
-          <a href="#about" onClick={handleLinkClick}>Company Information</a>
-          <a href="#contact" onClick={handleLinkClick}>Request Survey</a>
+          {navItems.map((item) => (
+            <a key={item.id} href={`#${item.id}`} onClick={handleLinkClick}>
+              {item.label}
+            </a>
+          ))}
           <a
             href={`tel:${COMPANY_INFO.contact}`}
             className="btn btn-solar btn-sm"
             onClick={handleLinkClick}
           >
             <Phone size={15} />
-            Call {COMPANY_INFO.contactDisplay}
+            {t.hero.ctaCall} {COMPANY_INFO.contactDisplay}
           </a>
         </div>
       </header>

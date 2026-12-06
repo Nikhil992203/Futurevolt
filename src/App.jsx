@@ -1,9 +1,11 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { MessageSquare, Phone } from 'lucide-react'
 import { COMPANY_INFO } from './data/siteData'
+import { LanguageProvider } from './context/LanguageContext'
 import { SolarParticlesCanvas } from './components/ReactivePrimitives'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
+import TrustStrip from './components/TrustStrip'
 import EngineeringGrid from './components/EngineeringGrid'
 import CompleteSystemSpecs from './components/CompleteSystemSpecs'
 import SolarEstimator from './components/SolarEstimator'
@@ -12,25 +14,31 @@ import CompanyProfile from './components/CompanyProfile'
 import ContactSection from './components/ContactSection'
 import Footer from './components/Footer'
 
+const Solar3DViewer = lazy(() => import('./components/Solar3DViewer'))
+
 export default function App() {
   const [preselectedPlan, setPreselectedPlan] = useState(null)
 
-  const handleSelectPlan = (capacity, monthlyBill, estimatedKw) => {
+  const handleSelectPlan = ({ capacity, monthlyBill, estimatedKw }) => {
     setPreselectedPlan({
       capacity,
-      note: `Estimated from calculator: ~${estimatedKw} kW rooftop system for monthly bill ₹${monthlyBill.toLocaleString('en-IN')}.`,
+      note: `Calculator: ~${estimatedKw} kW rooftop system for ₹${monthlyBill.toLocaleString('en-IN')}/mo bill.`,
     })
   }
 
   return (
-    <>
+    <LanguageProvider>
       <SolarParticlesCanvas />
       <Navbar />
       <main>
         <Hero />
+        <TrustStrip />
+        <Suspense fallback={<div style={{ minHeight: 420 }} />}>
+          <Solar3DViewer />
+        </Suspense>
+        <SolarEstimator onSelectPlan={handleSelectPlan} />
         <EngineeringGrid />
         <CompleteSystemSpecs />
-        <SolarEstimator onSelectPlan={handleSelectPlan} />
         <InstallationGallery />
         <CompanyProfile />
         <ContactSection preselectedPlan={preselectedPlan} />
@@ -45,7 +53,7 @@ export default function App() {
         </a>
         <a
           href={`https://wa.me/91${COMPANY_INFO.contact}?text=${encodeURIComponent(
-            `Hello ${COMPANY_INFO.companyName}, I want details for a rooftop solar installation.`
+            `Hello ${COMPANY_INFO.companyName}, I want a free rooftop solar survey & PM Surya Ghar subsidy quote.`
           )}`}
           target="_blank"
           rel="noopener noreferrer"
@@ -55,6 +63,6 @@ export default function App() {
           WhatsApp Quote
         </a>
       </div>
-    </>
+    </LanguageProvider>
   )
 }

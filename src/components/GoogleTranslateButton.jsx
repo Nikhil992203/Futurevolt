@@ -1,31 +1,20 @@
 import { useEffect, useRef, useState } from 'react'
 import { Check, ChevronDown, Languages } from 'lucide-react'
+import { useLanguage } from '../context/LanguageContext'
 
 const LANGUAGES = [
-  { code: 'en', short: 'EN', label: 'English' },
-  { code: 'mr', short: 'म', label: 'मराठी (Marathi)' },
-  { code: 'hi', short: 'हि', label: 'हिन्दी (Hindi)' },
-  { code: 'gu', short: 'ગુ', label: 'ગુજરાતી (Gujarati)' },
-  { code: 'ta', short: 'த', label: 'தமிழ் (Tamil)' },
-  { code: 'te', short: 'తె', label: 'తెలుగు (Telugu)' },
-  { code: 'kn', short: 'ಕ', label: 'ಕನ್ನಡ (Kannada)' },
+  { code: 'en', short: 'EN', label: 'English', native: true },
+  { code: 'mr', short: 'म', label: 'मराठी (Marathi)', native: true },
+  { code: 'hi', short: 'हि', label: 'हिन्दी (Hindi)', native: true },
+  { code: 'gu', short: 'ગુ', label: 'ગુજરાતી (Gujarati)', native: false },
+  { code: 'ta', short: 'த', label: 'தமிழ் (Tamil)', native: false },
+  { code: 'te', short: 'తె', label: 'తెలుగు (Telugu)', native: false },
 ]
-
-function getCookieLang() {
-  if (typeof document === 'undefined') return 'en'
-  const match = document.cookie.match(/(?:^|;\s*)googtrans=\/en\/([a-z-]+)/i)
-  return match?.[1] || 'en'
-}
 
 function setGoogTransCookie(lang) {
   const val = lang === 'en' ? '' : `/en/${lang}`
   const expires = lang === 'en' ? 'Thu, 01 Jan 1970 00:00:00 GMT' : ''
   document.cookie = `googtrans=${val}; path=/;${expires ? ` expires=${expires};` : ''}`
-  if (window.location.hostname && window.location.hostname !== 'localhost') {
-    document.cookie = `googtrans=${val}; path=/; domain=.${window.location.hostname};${
-      expires ? ` expires=${expires};` : ''
-    }`
-  }
 }
 
 export function GoogleTranslateMount() {
@@ -40,7 +29,7 @@ export function GoogleTranslateMount() {
       new window.google.translate.TranslateElement(
         {
           pageLanguage: 'en',
-          includedLanguages: 'en,mr,hi,gu,ta,te,kn',
+          includedLanguages: 'en,mr,hi,gu,ta,te',
           autoDisplay: false,
         },
         'google_translate_element'
@@ -63,9 +52,12 @@ export function GoogleTranslateMount() {
 }
 
 export default function GoogleTranslateButton() {
+  const { lang, selectLanguage } = useLanguage()
   const [open, setOpen] = useState(false)
-  const [currentLang, setCurrentLang] = useState(getCookieLang)
+  const [extraLang, setExtraLang] = useState(null)
   const wrapRef = useRef(null)
+
+  const activeCode = extraLang || lang
 
   useEffect(() => {
     const onDocClick = (e) => {
@@ -77,40 +69,51 @@ export default function GoogleTranslateButton() {
     return () => document.removeEventListener('mousedown', onDocClick)
   }, [])
 
-  const applyLanguage = (code) => {
-    setCurrentLang(code)
-    setOpen(false)
-    setGoogTransCookie(code)
-
+  const resetGoogleTranslate = () => {
+    setGoogTransCookie('en')
     const combo = document.querySelector('.goog-te-combo')
-    if (combo) {
-      combo.value = code
+    if (combo && combo.value && combo.value !== 'en') {
+      combo.value = 'en'
       combo.dispatchEvent(new Event('change', { bubbles: true }))
-      if (code === 'en') {
-        // Restore original English cleanly if Google Translate cached banner/iframe state
-        const iframe = document.querySelector('.goog-te-banner-frame')
-        const restoreBtn = iframe?.contentDocument?.querySelector('button[id*="restore"]')
-        if (restoreBtn) restoreBtn.click()
-      }
+    }
+  }
+
+  const handleSelect = (option) => {
+    setOpen(false)
+
+    if (option.native) {
+      setExtraLang(null)
+      resetGoogleTranslate()
+      selectLanguage(option.code)
       return
     }
 
-    // Retry briefly if Google script is still finishing initialization
-    let attempts = 0
-    const timer = setInterval(() => {
-      attempts += 1
-      const el = document.querySelector('.goog-te-combo')
-      if (el) {
-        el.value = code
-        el.dispatchEvent(new Event('change', { bubbles: true }))
-        clearInterval(timer)
-      } else if (attempts > 16) {
-        clearInterval(timer)
-      }
-    }, 200)
+    // Extra regional languages via Google Translate fallback
+    selectLanguage('en')
+    setExtraLang(option.code)
+    setGoogTransCookie(option.code)
+
+    const combo = document.querySelector('.goog-te-combo')
+    if (combo) {
+      combo.value = option.code
+      combo.dispatchEvent(new Event('change', { bubbles: true }))
+    } else {
+      let tries = 0
+      const timer = setInterval(() => {
+        tries += 1
+        const el = document.querySelector('.goog-te-combo')
+        if (el) {
+          el.value = option.code
+          el.dispatchEvent(new Event('change', { bubbles: true }))
+          clearInterval(timer)
+        } else if (tries > 16) {
+          clearInterval(timer)
+        }
+      }, 200)
+    }
   }
 
-  const activeMeta = LANGUAGES.find((l) => l.code === currentLang) || LANGUAGES[0]
+  const activeMeta = LANGUAGES.find((l) => l.code === activeCode) || LANGUAGES[0]
 
   return (
     <div ref={wrapRef} className="translate-dropdown-wrap notranslate">
@@ -119,7 +122,7 @@ export default function GoogleTranslateButton() {
         className="translate-trigger-btn"
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label="Translate website language"
+        aria-label="Switch language"
         onClick={() => setOpen((prev) => !prev)}
       >
         <Languages size={14} color="#fbbf24" />
@@ -129,18 +132,18 @@ export default function GoogleTranslateButton() {
 
       {open && (
         <div className="translate-menu" role="listbox" aria-label="Choose language">
-          <div className="translate-menu-header">Google Translate</div>
-          {LANGUAGES.map((lang) => (
+          <div className="translate-menu-header">Language / भाषा</div>
+          {LANGUAGES.map((item) => (
             <button
-              key={lang.code}
+              key={item.code}
               type="button"
               role="option"
-              aria-selected={currentLang === lang.code}
-              className={`translate-option ${currentLang === lang.code ? 'active' : ''}`}
-              onClick={() => applyLanguage(lang.code)}
+              aria-selected={activeCode === item.code}
+              className={`translate-option ${activeCode === item.code ? 'active' : ''}`}
+              onClick={() => handleSelect(item)}
             >
-              <span>{lang.label}</span>
-              {currentLang === lang.code && <Check size={14} color="#34d399" />}
+              <span>{item.label}</span>
+              {activeCode === item.code && <Check size={14} color="#34d399" />}
             </button>
           ))}
         </div>

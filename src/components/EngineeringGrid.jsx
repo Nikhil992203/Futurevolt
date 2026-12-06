@@ -8,6 +8,7 @@ import {
   SunMedium,
 } from 'lucide-react'
 import { ENGINEERING_FEATURES } from '../data/siteData'
+import { useLanguage } from '../context/LanguageContext'
 import { RevealBlock, TiltGlassCard } from './ReactivePrimitives'
 
 const ICON_MAP = {
@@ -20,14 +21,14 @@ const ICON_MAP = {
 }
 
 export default function EngineeringGrid() {
+  const { t } = useLanguage()
+
   return (
     <section id="solutions" className="section section-nature-mint">
       <div className="container">
         <RevealBlock className="section-header">
-          <span className="section-kicker">Complete Solar Craftsmanship</span>
-          <h2 className="section-title">
-            Strong Rooftop Grip, Electrical Safety &amp; Zero Rust
-          </h2>
+          <span className="section-kicker">{t.solutions.kicker}</span>
+          <h2 className="section-title">{t.solutions.title}</h2>
         </RevealBlock>
 
         <div className="features-grid">

@@ -18,6 +18,7 @@ import {
   COMPLETE_SYSTEM_SPECS,
   SYSTEM_SPEC_CATEGORIES,
 } from '../data/siteData'
+import { useLanguage } from '../context/LanguageContext'
 import { RevealBlock, TiltGlassCard } from './ReactivePrimitives'
 
 const SPEC_ICON_MAP = {
@@ -34,6 +35,7 @@ const SPEC_ICON_MAP = {
 }
 
 export default function CompleteSystemSpecs() {
+  const { t } = useLanguage()
   const [activeCategory, setActiveCategory] = useState('all')
   const [expandedIds, setExpandedIds] = useState(() => new Set())
 
@@ -85,20 +87,16 @@ export default function CompleteSystemSpecs() {
         <RevealBlock className="section-header">
           <span className="section-kicker">
             <Award size={14} />
-            10-Point Standard
+            {t.specs.kicker}
           </span>
-          <h2 className="section-title">Complete Solar System Installation</h2>
-          <p className="section-subtitle">
-            Tap any component below to inspect certified Tier-1 brands, safety boxes, and
-            mounting standards.
-          </p>
+          <h2 className="section-title">{t.specs.title}</h2>
+          <p className="section-subtitle">{t.specs.subtitle}</p>
         </RevealBlock>
 
-        {/* Trusted Brand Partners Ribbon */}
         <RevealBlock delay={60}>
           <TiltGlassCard className="partners-panel" maxTilt={4}>
             <div className="partners-group">
-              <span className="partners-label">Tier-1 Solar Panel Brands</span>
+              <span className="partners-label">{t.specs.panelsLabel}</span>
               <div className="partners-pills">
                 {BRAND_PARTNERS.panels.map((brand) => (
                   <span key={brand} className="partner-chip panel-chip">
@@ -111,7 +109,7 @@ export default function CompleteSystemSpecs() {
             <div className="partners-divider" aria-hidden="true" />
 
             <div className="partners-group">
-              <span className="partners-label">Trusted Inverter Partners</span>
+              <span className="partners-label">{t.specs.invertersLabel}</span>
               <div className="partners-pills">
                 {BRAND_PARTNERS.inverters.map((brand) => (
                   <span key={brand} className="partner-chip inverter-chip">
@@ -123,7 +121,6 @@ export default function CompleteSystemSpecs() {
           </TiltGlassCard>
         </RevealBlock>
 
-        {/* Category Filter Tabs + Expand/Collapse Controls */}
         <div className="specs-toolbar">
           <div className="specs-tabs" role="tablist" aria-label="Filter solar system components">
             {SYSTEM_SPEC_CATEGORIES.map((cat) => (
@@ -142,16 +139,15 @@ export default function CompleteSystemSpecs() {
 
           <div className="specs-bulk-actions">
             <button type="button" className="bulk-link-btn" onClick={expandAll}>
-              Expand All
+              {t.specs.expandAll}
             </button>
             <span>/</span>
             <button type="button" className="bulk-link-btn" onClick={collapseAll}>
-              Compact
+              {t.specs.compact}
             </button>
           </div>
         </div>
 
-        {/* 10-Point Compact Interactive Dropdown Cards */}
         <div className="specs-grid">
           {filteredSpecs.map((spec) => {
             const Icon = SPEC_ICON_MAP[spec.id] || SunMedium
