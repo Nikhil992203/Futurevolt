@@ -1,11 +1,29 @@
-import { ArrowRight, Award, Leaf, Phone } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowRight, Award, Phone, Sun } from 'lucide-react'
 import { COMPANY_INFO, HERO_MEDIA, HERO_STATS } from '../data/siteData'
+import { AnimatedNumber, TiltGlassCard, WaveImage3D } from './ReactivePrimitives'
 
 export default function Hero() {
+  const [sunHours, setSunHours] = useState(82)
+
+  const liveWatts = Math.round(3000 * (sunHours / 100) * 0.94)
+  const dailyUnits = Number(((liveWatts / 1000) * 4.9).toFixed(1))
+
   return (
     <section id="top" className="hero-scenic">
-      <img src={HERO_MEDIA.background} alt={HERO_MEDIA.alt} className="hero-bg-img" />
+      <video
+        className="hero-bg-video"
+        src={HERO_MEDIA.heroVideo}
+        poster={HERO_MEDIA.background}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+        aria-label={HERO_MEDIA.alt}
+      />
       <div className="hero-scenic-overlay" aria-hidden="true" />
+      <div className="hero-grid-mesh" aria-hidden="true" />
 
       <div className="container hero-inner">
         <div>
@@ -19,7 +37,7 @@ export default function Hero() {
             </div>
             <div className="hero-govt-copy">
               <span className="hero-subsidy-pill">
-                {COMPANY_INFO.subsidyTitle} • PM Surya Ghar Yojana Assistance
+                {COMPANY_INFO.subsidyTitle} • PM Surya Ghar Yojana
               </span>
               <div className="eyebrow-govt">
                 <Award size={15} color="#082016" />
@@ -28,22 +46,14 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="hero-top-badges">
-            <div className="eyebrow-nature">
-              <Leaf size={14} color="#fbbf24" />
-              <span>{COMPANY_INFO.officeName}, Chaitanywadi, Malkapur (443101)</span>
-            </div>
-          </div>
-
           <h1 className="hero-title">
             Power Your Home With <span className="accent-gold">Pure Sunshine</span> &amp; Precision Solar
           </h1>
 
           <p className="hero-desc">
-            {COMPANY_INFO.companyName} — a {COMPANY_INFO.credentialsShort} — delivers clean,
-            nature-aligned rooftop solar and electrical infrastructure across Buldhana &amp;
-            Maharashtra, engineered with Tier-1 solar panels, ACDB + DCDB inverter protection,
-            anti-rust GI structures, copper earthing rods, grip clamps, and solid cement blocks.
+            {COMPANY_INFO.companyName} ({COMPANY_INFO.credentialsShort}, Malkapur) delivers
+            Tier-1 rooftop solar, ACDB + DCDB safety, anti-rust GI structures, copper earthing,
+            and solid cement-block installations across Maharashtra.
           </p>
 
           <div className="hero-cta">
@@ -58,30 +68,57 @@ export default function Hero() {
           </div>
 
           <div className="hero-stats-row">
-            {HERO_STATS.map((stat) => (
-              <div key={stat.value} className="hero-stat-pill">
+            {HERO_STATS.map((stat, idx) => (
+              <TiltGlassCard
+                key={stat.value}
+                className="hero-stat-pill"
+                maxTilt={11}
+                wave
+                waveDelay={idx * 0.45}
+              >
                 <strong>{stat.value}</strong>
                 <span>{stat.label}</span>
-              </div>
+              </TiltGlassCard>
             ))}
           </div>
         </div>
 
-        <div className="hero-glass-card">
-          <div className="hero-glass-photo">
-            <img
-              src={HERO_MEDIA.rooftopShowcase}
-              alt="Elevated residential rooftop solar panels mounted on concrete cement blocks"
+        <TiltGlassCard className="hero-glass-card" maxTilt={8} wave waveDelay={0.3}>
+          <WaveImage3D
+            src={HERO_MEDIA.rooftopShowcase}
+            alt="Elevated residential rooftop solar panels mounted on concrete cement blocks"
+            className="hero-glass-photo"
+          />
+
+          <div className="hero-telemetry-bar">
+            <div className="telemetry-top">
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <Sun size={14} color="#fbbf24" />
+                Live 3 kW Output ({sunHours}% Sun)
+              </span>
+              <span className="telemetry-value">
+                <AnimatedNumber value={liveWatts} /> W • {dailyUnits} kWh/day
+              </span>
+            </div>
+            <input
+              type="range"
+              min="30"
+              max="100"
+              value={sunHours}
+              aria-label="Simulate sunlight intensity percentage"
+              onChange={(e) => setSunHours(Number(e.target.value))}
+              className="sun-slider"
             />
           </div>
+
           <div className="hero-glass-footer">
             <div>
-              <small>Home Upside Solar Fitting</small>
-              <strong>Cement Blocks + Grip Clamps + Anti-Rust Coat</strong>
+              <small>Home Rooftop Fitting</small>
+              <strong>Cement Blocks + Grip Clamps + Anti-Rust</strong>
             </div>
             <span className="badge-pill-solar">PIN {COMPANY_INFO.pinCode}</span>
           </div>
-        </div>
+        </TiltGlassCard>
       </div>
     </section>
   )

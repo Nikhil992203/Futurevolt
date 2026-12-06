@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { MessageSquare, Phone } from 'lucide-react'
 import { COMPANY_INFO } from './data/siteData'
+import { SolarParticlesCanvas } from './components/ReactivePrimitives'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import EngineeringGrid from './components/EngineeringGrid'
 import CompleteSystemSpecs from './components/CompleteSystemSpecs'
 import SolarEstimator from './components/SolarEstimator'
 import InstallationGallery from './components/InstallationGallery'
-import CommitmentBanner from './components/CommitmentBanner'
 import CompanyProfile from './components/CompanyProfile'
 import ContactSection from './components/ContactSection'
 import Footer from './components/Footer'
@@ -24,6 +24,7 @@ export default function App() {
 
   return (
     <>
+      <SolarParticlesCanvas />
       <Navbar />
       <main>
         <Hero />
@@ -31,7 +32,6 @@ export default function App() {
         <CompleteSystemSpecs />
         <SolarEstimator onSelectPlan={handleSelectPlan} />
         <InstallationGallery />
-        <CommitmentBanner />
         <CompanyProfile />
         <ContactSection preselectedPlan={preselectedPlan} />
       </main>

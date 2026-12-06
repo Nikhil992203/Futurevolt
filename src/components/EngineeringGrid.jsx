@@ -8,6 +8,7 @@ import {
   SunMedium,
 } from 'lucide-react'
 import { ENGINEERING_FEATURES } from '../data/siteData'
+import { RevealBlock, TiltGlassCard } from './ReactivePrimitives'
 
 const ICON_MAP = {
   panels: SunMedium,
@@ -22,41 +23,45 @@ export default function EngineeringGrid() {
   return (
     <section id="solutions" className="section section-nature-mint">
       <div className="container">
-        <div className="section-header">
+        <RevealBlock className="section-header">
           <span className="section-kicker">Complete Solar Craftsmanship</span>
           <h2 className="section-title">
-            Built for Strong Rooftop Grip, Electrical Safety &amp; Zero Rust
+            Strong Rooftop Grip, Electrical Safety &amp; Zero Rust
           </h2>
-          <p className="section-subtitle">
-            Every Future Volt Enterprises installation unites certified electrical contracting
-            with rock-solid mechanical rooftop fitting engineered for Indian weather.
-          </p>
-        </div>
+        </RevealBlock>
 
         <div className="features-grid">
-          {ENGINEERING_FEATURES.map((item) => {
+          {ENGINEERING_FEATURES.map((item, idx) => {
             const Icon = ICON_MAP[item.id] || SunMedium
             return (
-              <article key={item.id} className="feature-card">
-                <div className="feature-top">
-                  <div className="feature-icon" aria-hidden="true">
-                    <Icon size={22} />
+              <RevealBlock key={item.id} delay={idx * 70}>
+                <TiltGlassCard
+                  as="article"
+                  className="feature-card"
+                  maxTilt={8}
+                  wave
+                  waveDelay={idx * 0.55}
+                >
+                  <div className="feature-top">
+                    <div className="feature-icon" aria-hidden="true">
+                      <Icon size={22} />
+                    </div>
+                    <span className="feature-badge">{item.badge}</span>
                   </div>
-                  <span className="feature-badge">{item.badge}</span>
-                </div>
 
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
 
-                <ul className="feature-list">
-                  {item.highlights.map((point) => (
-                    <li key={point}>
-                      <Check size={15} color="#059669" />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
+                  <ul className="feature-list">
+                    {item.highlights.map((point) => (
+                      <li key={point}>
+                        <Check size={15} color="#34d399" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </TiltGlassCard>
+              </RevealBlock>
             )
           })}
         </div>

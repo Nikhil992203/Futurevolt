@@ -3,7 +3,7 @@ import ecoNatureBgImg from '../assets/images/eco-nature-bg.jpg'
 import rooftopHeroImg from '../assets/images/rooftop-solar-hero.jpg'
 import inverterSetupImg from '../assets/images/acdb-dcdb-inverter.jpg'
 import mountingEarthingImg from '../assets/images/mounting-earthing-detail.jpg'
-import companyLogo from '../assets/images/futurevolt-logo.png'
+import companyLogo from '../assets/images/futurevolt-logo-dark.png'
 import satyamevaEmblem from '../assets/images/satyameva-jayate.png'
 
 export const COMPANY_INFO = {
@@ -11,14 +11,12 @@ export const COMPANY_INFO = {
   companyName: 'Future Volt Enterprises',
   tagline: 'Your Future, Our Focus.',
   subsidyTitle: 'Bharat Sarkar Subsidy Niyojan',
-  subsidyDetail: 'Bharat Sarkar Subsidy Niyojan (PM Surya Ghar Solar Subsidy Assistance)',
+  subsidyDetail: 'PM Surya Ghar Solar Subsidy Assistance',
   credentials:
     'Government Licensed Contractor | Solar Rooftop Specialist | Electrical Infrastructure Expert',
   credentialsShort: 'Government Licensed Electrical Contractor',
-  businessType: 'Government Licensed Electrical Contractor & Solar Solutions Provider',
   officeName: 'OFFICE HOUSE',
-  addressLine: 'OFFICE HOUSE, Chaitanyawadi Rd, Dist:Buldhana, Malkapur, Malkapur Rural, Maharashtra 443101 India',
-  location: 'Chaitanyawadi Rd, Dist:Buldhana, Malkapur, Malkapur Rural, Maharashtra 443101 India',
+  addressLine: 'OFFICE HOUSE, Chaitanyawadi Rd, Malkapur, Dist: Buldhana, Maharashtra 443101',
   pinCode: '443101',
   contact: '7756062446',
   contactDisplay: '+91 77560 62446',
@@ -32,41 +30,31 @@ export const COMPANY_INFO = {
 
 export const SYSTEM_SIZE_OPTIONS = [
   '1 kW Residential Rooftop',
-  '1.5 kW Residential Rooftop',
   '2 kW Residential Rooftop',
-  '2.5 kW Residential Rooftop',
   '3 kW Residential Rooftop',
-  '3.5 kW Residential Rooftop',
   '4 kW Home / Villa System',
-  '4.5 kW Home / Villa System',
   '5 kW Home / Villa System',
-  '5.5 kW Home / Villa System',
   '6 kW Home / Villa System',
-  '6.5 kW Home / Villa System',
-  '7 kW Home / Villa System',
-  '7.5 kW Commercial / Villa System',
   '8 kW Commercial / Villa System',
-  '8.5 kW Commercial / Villa System',
-  '9 kW Commercial / Villa System',
-  '9.5 kW Commercial / Villa System',
   '10 kW Commercial / Industrial',
-  '10.5 kW Commercial / Industrial',
   '12+ kW Commercial / Industrial',
   'Electrical Contracting / ACDB-DCDB / Earthing',
 ]
 
 export const HERO_MEDIA = {
   background: natureHeroImg,
+  heroVideo: './videos/hero-solar.mp4',
+  estimatorVideo: './videos/estimator-solar.mp4',
   rooftopShowcase: rooftopHeroImg,
   ecoBackdrop: ecoNatureBgImg,
-  alt: 'Modern home surrounded by lush green nature with rooftop solar panels mounted on concrete blocks',
+  alt: 'Solar rooftop arrays surrounded by green nature',
 }
 
 export const HERO_STATS = [
-  { value: 'Tier-1 TOPCon', label: 'Mono PERC Solar Modules' },
-  { value: 'ACDB + DCDB', label: 'SPD, MCB & Isolator Safety' },
-  { value: 'GI + Anti-Rust', label: 'Heavy-Duty Cement Anchored' },
-  { value: 'Chemical Earth', label: 'Copper Earthing & Lightning' },
+  { value: 'Tier-1 TOPCon', label: 'Mono PERC Modules' },
+  { value: 'ACDB + DCDB', label: 'SPD & Isolator Safety' },
+  { value: 'GI + Anti-Rust', label: 'Cement Anchored' },
+  { value: 'Copper Earth', label: 'Lightning Protection' },
 ]
 
 export const BRAND_PARTNERS = {
@@ -98,50 +86,44 @@ export const ENGINEERING_FEATURES = [
   {
     id: 'panels',
     badge: 'Tier-1 Modules',
-    title: 'Premium Quality Solar Panels',
-    description:
-      'High-efficiency Mono PERC & TOPCon modules (DCR & Non-DCR) from Waaree, Tata Power Solar, Adani Solar, Vikram, Goldi, Rayzon, Loom & Redren Solar.',
-    highlights: ['Mono PERC / TOPCon tech', 'DCR & Non-DCR options', '25-year performance output'],
+    title: 'Solar Panels (DCR & Non-DCR)',
+    description: 'High-efficiency Mono PERC & TOPCon modules with 25-year performance output.',
+    highlights: ['Mono PERC / TOPCon', 'DCR Subsidy Eligible'],
   },
   {
     id: 'acdb-dcdb',
     badge: 'Smart Safety',
-    title: 'ACDB + DCDB & Inverter Setup',
-    description:
-      'On-Grid, Off-Grid & Hybrid inverters with smart Wi-Fi monitoring paired with SPD, MCB, MCCB, and DC isolator distribution boxes.',
-    highlights: ['Polycab, Havells, UTL, Sungrow, Growatt & more', 'Dual ACDB & DCDB protection', 'GoodWe, Waaree, Microtek, Luminous & Sansati'],
+    title: 'ACDB + DCDB & Inverter',
+    description: 'On-Grid, Off-Grid & Hybrid Wi-Fi inverters paired with SPD, MCB & DC isolators.',
+    highlights: ['Dual ACDB & DCDB', 'Wi-Fi App Monitoring'],
   },
   {
     id: 'antirust',
     badge: 'GI + Anti-Rust',
-    title: 'Heavy-Duty GI & Anti-Rust Paint',
-    description:
-      'Strong galvanized iron (GI) pipe framing with precision welding and multi-coat anti-rust protective finish for monsoon durability.',
-    highlights: ['Heavy-duty GI pipes', 'Corrosion-resistant finish', 'Weld & joint sealing'],
+    title: 'Heavy-Duty GI Structure',
+    description: 'Galvanized iron pipe framing with precision welding and anti-rust coating.',
+    highlights: ['Monsoon-Proof GI', 'Multi-Coat Anti-Rust'],
   },
   {
     id: 'earthing',
     badge: 'Surge Ground',
-    title: 'Earthing Rods & Lightning Arresters',
-    description:
-      'Chemical earthing systems with copper-bonded electrodes, dedicated AC/DC earthing pits, and lightning arresters with down conductors.',
-    highlights: ['Chemical copper-bonded rods', 'Separate AC & DC earthing', 'Lightning arrester protection'],
+    title: 'Copper Earthing & LA',
+    description: 'Chemical copper-bonded earthing pits and lightning arresters for total safety.',
+    highlights: ['AC & DC Earthing', 'Lightning Arrester'],
   },
   {
     id: 'clamps',
     badge: 'Precision Fit',
-    title: 'Grip Clamps & Mounting Hardware',
-    description:
-      'Stainless steel nuts & bolts, heavy-duty aluminium grip clamps, MC4 connectors, UV-resistant DC/AC cables, and waterproof cable glands.',
-    highlights: ['SS bolts & aluminium clamps', 'Original MC4 & UV cables', 'Roof protection rubber bushes'],
+    title: 'Grip Clamps & UV Wiring',
+    description: 'SS fasteners, aluminium grip clamps, original MC4 connectors, and UV DC cables.',
+    highlights: ['SS Bolts & Clamps', 'UV-Shielded Cables'],
   },
   {
     id: 'cement-blocks',
     badge: 'Solid Anchor',
-    title: 'Cement Blocks & Battery Backup',
-    description:
-      'Reinforced concrete foundation blocks for firm rooftop fitting, plus LiFePO4 lithium-ion battery backup with smart BMS for Off-Grid & Hybrid.',
-    highlights: ['Solid cement block anchoring', 'LiFePO4 battery with BMS', 'Net metering & commissioning'],
+    title: 'Cement Blocks & Battery',
+    description: 'Reinforced concrete block anchoring plus LiFePO4 battery backup for Hybrid.',
+    highlights: ['Solid Cement Base', 'Net Metering Setup'],
   },
 ]
 
@@ -149,8 +131,8 @@ export const SYSTEM_SPEC_CATEGORIES = [
   { id: 'all', label: 'All 10 Systems' },
   { id: 'generation', label: 'Panels, Inverters & Battery' },
   { id: 'protection', label: 'ACDB/DCDB, Cables & Earthing' },
-  { id: 'structure', label: 'GI Frame, Clamps & Connectors' },
-  { id: 'commissioning', label: 'Testing & Commissioning' },
+  { id: 'structure', label: 'GI Frame & Hardware' },
+  { id: 'commissioning', label: 'Commissioning' },
 ]
 
 export const COMPLETE_SYSTEM_SPECS = [
@@ -159,22 +141,12 @@ export const COMPLETE_SYSTEM_SPECS = [
     id: 'solar-panels',
     category: 'generation',
     title: 'Solar Panels',
-    subtitle: 'Tier-1 Mono PERC / TOPCon Modules (DCR & Non-DCR)',
-    brands: [
-      'Waaree',
-      'Tata Power Solar',
-      'Adani Solar',
-      'Vikram Solar',
-      'Goldi Solar',
-      'Rayzon Solar',
-      'Loom Solar',
-      'Redren Solar',
-    ],
+    subtitle: 'Tier-1 Mono PERC / TOPCon (DCR & Non-DCR)',
+    brands: ['Waaree', 'Tata Power', 'Adani', 'Vikram', 'Goldi', 'Rayzon', 'Loom', 'Redren'],
     items: [
-      'Premium-quality Tier-1 solar modules.',
-      'High-efficiency Mono PERC / TOPCon technology.',
-      'DCR and Non-DCR panels as per project requirements.',
-      'Reputed brands such as Waaree, Tata Power Solar, Adani Solar, Vikram Solar, Goldi Solar, Rayzon Solar, Loom Solar and Redren Solar.',
+      'High-efficiency Tier-1 Mono PERC & TOPCon modules.',
+      'DCR & Non-DCR options for PM Surya Ghar subsidy.',
+      'Waaree, Tata Power, Adani, Vikram, Goldi, Rayzon, Loom & Redren.',
     ],
   },
   {
@@ -182,25 +154,12 @@ export const COMPLETE_SYSTEM_SPECS = [
     id: 'solar-inverter',
     category: 'generation',
     title: 'Premium Solar Inverter',
-    subtitle: 'On-Grid, Off-Grid & Hybrid with Wi-Fi Monitoring',
-    brands: [
-      'Polycab',
-      'Havells',
-      'UTL Solar',
-      'Sungrow',
-      'Growatt',
-      'GoodWe',
-      'Waaree',
-      'Microtek',
-      'Luminous',
-      'Sansati',
-    ],
+    subtitle: 'On-Grid, Off-Grid & Hybrid with Wi-Fi',
+    brands: ['Polycab', 'Havells', 'UTL', 'Sungrow', 'Growatt', 'GoodWe', 'Luminous', 'Microtek'],
     items: [
-      'High-quality On-Grid, Off-Grid and Hybrid inverters.',
-      'High-efficiency power conversion.',
-      'Smart Wi-Fi monitoring facility.',
-      'Advanced safety and protection features.',
-      'Trusted inverter brands such as Polycab, Havells, UTL Solar, Sungrow, Growatt, GoodWe, Waaree, Microtek, Luminous and Sansati.',
+      'On-Grid, Off-Grid & Hybrid high-efficiency inverters.',
+      'Live smart Wi-Fi mobile monitoring & surge safety.',
+      'Polycab, Havells, UTL, Sungrow, Growatt, GoodWe, Waaree, Microtek, Luminous & Sansati.',
     ],
   },
   {
@@ -208,14 +167,11 @@ export const COMPLETE_SYSTEM_SPECS = [
     id: 'gi-structure',
     category: 'structure',
     title: 'Heavy-Duty GI Structure',
-    subtitle: 'Galvanized Iron Frame + Anti-Rust Coating + Cement Blocks',
+    subtitle: 'Galvanized Frame + Anti-Rust + Cement Blocks',
     brands: ['Heavy-Duty GI', 'Anti-Rust Paint', 'Cement Anchored'],
     items: [
-      'Strong and durable galvanized iron (GI) pipes.',
-      'Heavy-duty mounting structure anchored on solid cement blocks.',
-      'Proper welding, fabrication and installation.',
-      'Corrosion-resistant anti-rust protective finish.',
-      'Secure panel mounting for long-term stability.',
+      'Durable galvanized iron (GI) pipes anchored on solid cement blocks.',
+      'Precision welding with corrosion-resistant anti-rust coating.',
     ],
   },
   {
@@ -223,15 +179,11 @@ export const COMPLETE_SYSTEM_SPECS = [
     id: 'acdb-dcdb',
     category: 'protection',
     title: 'ACDB & DCDB',
-    subtitle: 'Dual Distribution Boxes with SPD, MCBs & Isolators',
+    subtitle: 'Dual Boxes with SPD, MCBs & Isolators',
     brands: ['ACDB', 'DCDB', 'SPD Surge Guard'],
     items: [
-      'Premium-quality AC Distribution Box (ACDB).',
-      'Premium-quality DC Distribution Box (DCDB).',
-      'Suitable MCBs and MCCBs.',
-      'DC fuses and isolator switches.',
-      'Surge Protection Devices (SPD).',
-      'Proper electrical protection and distribution.',
+      'Dedicated AC & DC Distribution Boxes with MCB/MCCB & DC fuses.',
+      'Surge Protection Devices (SPD) and isolator switches.',
     ],
   },
   {
@@ -239,14 +191,11 @@ export const COMPLETE_SYSTEM_SPECS = [
     id: 'cables',
     category: 'protection',
     title: 'Solar DC & AC Cables',
-    subtitle: 'UV-Resistant & Double-Insulated Capacity-Matched Wiring',
-    brands: ['TUV Solar DC', 'Double-Insulated AC', 'UV-Shielded'],
+    subtitle: 'UV-Resistant & Double-Insulated Wiring',
+    brands: ['TUV Solar DC', 'Double-Insulated AC'],
     items: [
-      'Premium-quality DC solar cables.',
-      'Double-insulated AC cables.',
-      'UV-resistant and weather-resistant cables.',
-      'Suitable cable sizing according to system capacity.',
-      'Quality connectors and cable accessories.',
+      'UV- and weather-resistant DC solar & double-insulated AC cables.',
+      'Capacity-matched cable sizing with safe routing.',
     ],
   },
   {
@@ -254,15 +203,11 @@ export const COMPLETE_SYSTEM_SPECS = [
     id: 'earthing-lightning',
     category: 'protection',
     title: 'Earthing & Lightning Protection',
-    subtitle: 'Chemical Copper-Bonded Electrodes & Lightning Arrester',
-    brands: ['Chemical Earthing', 'Copper-Bonded Rods', 'LA Arrester'],
+    subtitle: 'Chemical Copper Rods & Lightning Arrester',
+    brands: ['Chemical Earthing', 'Copper Rods', 'LA Arrester'],
     items: [
-      'Chemical earthing system.',
-      'Copper-bonded earthing electrodes.',
-      'Dedicated AC and DC earthing.',
-      'Lightning arrester installation.',
-      'Suitable-size copper or aluminium down conductor.',
-      'Proper earthing connections and bonding.',
+      'Chemical earthing with copper-bonded electrodes for AC & DC.',
+      'Lightning arrester with copper/aluminium down conductor.',
     ],
   },
   {
@@ -270,15 +215,11 @@ export const COMPLETE_SYSTEM_SPECS = [
     id: 'mounting-accessories',
     category: 'structure',
     title: 'Solar Mounting Accessories',
-    subtitle: 'SS Fasteners, Grip Clamps & Roof Protection Bushes',
+    subtitle: 'SS Fasteners, Grip Clamps & Rubber Bushes',
     brands: ['SS Bolts', 'Grip Clamps', 'Rubber Bushes'],
     items: [
-      'Stainless steel nuts and bolts.',
-      'Heavy-duty clamps and grip clamps.',
-      'Aluminium mounting accessories.',
-      'Roof protection rubber bushes.',
-      'Quality cable ties and fasteners.',
-      'Weather-resistant installation accessories.',
+      'Stainless steel nuts & bolts with aluminium grip clamps.',
+      'Roof-protection rubber bushes and UV cable ties.',
     ],
   },
   {
@@ -286,15 +227,11 @@ export const COMPLETE_SYSTEM_SPECS = [
     id: 'connectors-accessories',
     category: 'structure',
     title: 'Solar Connectors & Accessories',
-    subtitle: 'Original MC4 Connectors, Isolators & Waterproof Glands',
+    subtitle: 'Original MC4, Isolators & IP68 Glands',
     brands: ['Original MC4', 'AC/DC Isolators', 'IP68 Glands'],
     items: [
-      'Original MC4 connectors.',
-      'Premium-quality junction connectors.',
-      'DC isolator switches.',
-      'AC isolator switches.',
-      'Cable glands and waterproof accessories.',
-      'Proper cable management systems.',
+      'Original MC4 connectors with waterproof glands.',
+      'Dedicated AC & DC isolator switches and clean conduits.',
     ],
   },
   {
@@ -302,82 +239,68 @@ export const COMPLETE_SYSTEM_SPECS = [
     id: 'battery-backup',
     category: 'generation',
     title: 'Battery Backup (Off-Grid & Hybrid)',
-    subtitle: 'LiFePO4 Lithium-Ion Storage with Smart BMS Protection',
-    brands: ['LiFePO4 Tech', 'Smart BMS', 'Hybrid Ready'],
+    subtitle: 'LiFePO4 Lithium-Ion with Smart BMS',
+    brands: ['LiFePO4 Tech', 'Smart BMS'],
     items: [
-      'Premium lithium-ion batteries.',
-      'LiFePO4 battery technology.',
-      'Compatible battery management system (BMS).',
-      'Battery protection and monitoring.',
-      'Proper battery installation and connections.',
+      'Long-life LiFePO4 lithium-ion battery storage.',
+      'Integrated Battery Management System (BMS) protection.',
     ],
   },
   {
     number: '10',
     id: 'testing-commissioning',
     category: 'commissioning',
-    title: 'Installation, Testing & Commissioning',
-    subtitle: 'End-to-End Execution, Net Metering & Customer Handover',
-    brands: ['Safety Tested', 'Net Metering', 'Full Handover'],
+    title: 'Testing & Commissioning',
+    subtitle: 'Inspection, Net Metering & Handover',
+    brands: ['Safety Tested', 'Net Metering'],
     items: [
-      'Professional rooftop installation.',
-      'Proper electrical wiring and connections.',
-      'System safety inspection.',
-      'Earthing and protection testing.',
-      'Inverter configuration.',
-      'Net metering coordination.',
-      'System commissioning and customer guidance.',
+      'Complete earthing, voltage & safety inspection.',
+      'MSEDCL net metering coordination and customer handover.',
     ],
   },
 ]
 
-export const COMMITMENT_TEXT =
-  'We focus on quality materials, reliable electrical protection, strong mounting structures and professional installation to deliver safe, efficient and long-lasting solar energy solutions.'
-
 export const GALLERY_ITEMS = [
   {
     id: 'rooftop',
-    tag: 'Home Rooftop Fitting',
-    title: 'Elevated Terrace Solar Array on Cement Blocks',
-    description:
-      'Complete upside rooftop fitting with heavy-duty GI pipes, anti-rust paint finish, solid cement foundation blocks, and Tier-1 solar panels.',
+    tag: 'Rooftop Fitting',
+    title: 'Elevated Terrace Array on Cement Blocks',
+    description: 'Heavy-duty GI pipes, anti-rust finish, solid cement blocks & Tier-1 panels.',
     image: rooftopHeroImg,
-    specs: ['Cement Block Base', 'GI Anti-Rust Frame', 'Tier-1 Solar Modules'],
+    specs: ['Cement Base', 'GI Anti-Rust', 'Tier-1 Modules'],
   },
   {
     id: 'inverter',
-    tag: 'Electrical Protection',
-    title: 'ACDB + DCDB & Inverter Premium Wall Setup',
-    description:
-      'Cleanly organized inverter station protected by separate DCDB and ACDB enclosures with SPD surge protection, MCB/MCCB, isolators, and UV-resistant conduits.',
+    tag: 'Electrical Safety',
+    title: 'ACDB + DCDB & Smart Inverter Station',
+    description: 'Separate DCDB & ACDB enclosures with SPD surge protection & neat conduits.',
     image: inverterSetupImg,
-    specs: ['DCDB + SPD Safety', 'ACDB MCB / Isolator', 'Smart Wi-Fi Inverter'],
+    specs: ['DCDB + SPD', 'ACDB Isolator', 'Wi-Fi Inverter'],
   },
   {
     id: 'hardware',
-    tag: 'Structural Craftsmanship',
-    title: 'Grip Clamps, SS Fasteners & Copper Earthing',
-    description:
-      'Up-close engineering detail: anodized aluminium grip clamps and stainless steel bolts fastening frames onto anti-rust GI rails with chemical copper-bonded earthing.',
+    tag: 'Craftsmanship',
+    title: 'Grip Clamps, SS Bolts & Copper Earthing',
+    description: 'Anodized aluminium grip clamps, SS bolts & chemical copper-bonded earthing.',
     image: mountingEarthingImg,
-    specs: ['Aluminium Grip Clamps', 'Copper Earthing Rod', 'SS Bolts & Cement Block'],
+    specs: ['Grip Clamps', 'Copper Earth', 'SS Fasteners'],
   },
 ]
 
 export const PROCESS_STEPS = [
   {
     step: '01',
-    title: 'Free Terrace Survey in Malkapur & Buldhana',
-    text: 'Our team from OFFICE HOUSE, Chaitanywadi inspects your rooftop, shadow clearance, and load profile to recommend DCR / Non-DCR Tier-1 modules and inverter sizing.',
+    title: 'Free Terrace Survey',
+    text: 'Site inspection in Malkapur & Buldhana for shadow clearance, load & subsidy sizing.',
   },
   {
     step: '02',
-    title: 'Heavy-Duty GI Structure, Cement Blocks & Grip Clamps',
-    text: 'We fabricate and weld GI pipe structures finished with anti-rust paint, anchor firmly with cement blocks & rubber bushes, and lock panels using aluminium grip clamps and SS bolts.',
+    title: 'GI Structure & Cement Anchoring',
+    text: 'Anti-rust GI fabrication locked on cement blocks with aluminium grip clamps & SS bolts.',
   },
   {
     step: '03',
-    title: 'ACDB + DCDB, Earthing, Net Metering & Commissioning',
-    text: 'Complete installation of inverter, ACDB/DCDB, UV-shielded DC/AC cables, chemical copper earthing, lightning arrester, safety testing, and net metering coordination.',
+    title: 'ACDB/DCDB, Earthing & Net Metering',
+    text: 'Full inverter wiring, chemical earthing, lightning protection, testing & net metering.',
   },
 ]

@@ -1,5 +1,6 @@
 import { Building2, Linkedin, Mail, MapPin, Phone } from 'lucide-react'
 import { COMPANY_INFO } from '../data/siteData'
+import BrandLogo from './BrandLogo'
 
 export default function Footer() {
   const year = new Date().getFullYear()
@@ -10,7 +11,7 @@ export default function Footer() {
         <div className="footer-grid">
           <div>
             <div className="footer-logo-wrap">
-              <img src={COMPANY_INFO.logo} alt={COMPANY_INFO.companyName} />
+              <BrandLogo className="footer-logo-svg" />
             </div>
             <p className="footer-brand-desc">
               {COMPANY_INFO.companyName} — {COMPANY_INFO.credentials}. Specializing in

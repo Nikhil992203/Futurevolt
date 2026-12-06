@@ -1,58 +1,80 @@
-import { useState } from 'react'
-import { Maximize2, X } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react'
 import { GALLERY_ITEMS } from '../data/siteData'
+import { RevealBlock, TiltGlassCard, WaveImage3D } from './ReactivePrimitives'
 
 export default function InstallationGallery() {
-  const [activeItem, setActiveItem] = useState(null)
+  const [activeIndex, setActiveIndex] = useState(null)
+  const activeItem = activeIndex !== null ? GALLERY_ITEMS[activeIndex] : null
+
+  useEffect(() => {
+    if (activeIndex === null) return
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setActiveIndex(null)
+      if (e.key === 'ArrowRight') {
+        setActiveIndex((prev) => (prev + 1) % GALLERY_ITEMS.length)
+      }
+      if (e.key === 'ArrowLeft') {
+        setActiveIndex((prev) => (prev - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length)
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [activeIndex])
 
   return (
     <section id="gallery" className="section section-sunlit-ivory">
       <div className="container">
-        <div className="section-header">
+        <RevealBlock className="section-header">
           <span className="section-kicker">Workmanship Showcase</span>
-          <h2 className="section-title">Home Upside Solar Fittings &amp; Control Setup</h2>
-          <p className="section-subtitle">
-            Inspect how we fit rooftop arrays on cement foundation blocks, secure panels with
-            aluminum grip clamps, protect frames with anti-rust paint, and wire ACDB + DCDB
-            inverters with proper earthing.
-          </p>
-        </div>
+          <h2 className="section-title">Rooftop Fittings &amp; Control Setup</h2>
+        </RevealBlock>
 
         <div className="gallery-grid">
-          {GALLERY_ITEMS.map((item) => (
-            <article key={item.id} className="gallery-card">
-              <div
-                className="gallery-thumb"
-                role="button"
-                tabIndex={0}
-                onClick={() => setActiveItem(item)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault()
-                    setActiveItem(item)
-                  }
-                }}
+          {GALLERY_ITEMS.map((item, idx) => (
+            <RevealBlock key={item.id} delay={idx * 90}>
+              <TiltGlassCard
+                as="article"
+                className="gallery-card"
+                maxTilt={8}
+                wave
+                waveDelay={idx * 0.65}
               >
-                <img src={item.image} alt={item.title} />
-                <span className="gallery-zoom-hint">
-                  <Maximize2 size={12} />
-                  Inspect
-                </span>
-              </div>
+                <WaveImage3D
+                  src={item.image}
+                  alt={item.title}
+                  className="gallery-thumb"
+                  waveDelay={idx * 0.7}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setActiveIndex(idx)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      setActiveIndex(idx)
+                    }
+                  }}
+                >
+                  <span className="gallery-zoom-hint">
+                    <Maximize2 size={12} />
+                    Inspect 3D
+                  </span>
+                </WaveImage3D>
 
-              <div className="gallery-body">
-                <span className="gallery-tag">{item.tag}</span>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-                <div className="spec-pills">
-                  {item.specs.map((spec) => (
-                    <span key={spec} className="spec-pill">
-                      {spec}
-                    </span>
-                  ))}
+                <div className="gallery-body">
+                  <span className="gallery-tag">{item.tag}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                  <div className="spec-pills">
+                    {item.specs.map((spec) => (
+                      <span key={spec} className="spec-pill">
+                        {spec}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            </article>
+              </TiltGlassCard>
+            </RevealBlock>
           ))}
         </div>
       </div>
@@ -63,7 +85,7 @@ export default function InstallationGallery() {
           role="dialog"
           aria-modal="true"
           aria-label={activeItem.title}
-          onClick={() => setActiveItem(null)}
+          onClick={() => setActiveIndex(null)}
         >
           <div className="lightbox-dialog" onClick={(e) => e.stopPropagation()}>
             <img src={activeItem.image} alt={activeItem.title} className="lightbox-img" />
@@ -72,14 +94,34 @@ export default function InstallationGallery() {
                 <h4>{activeItem.title}</h4>
                 <p>{activeItem.description}</p>
               </div>
-              <button
-                type="button"
-                className="btn btn-outline btn-sm"
-                onClick={() => setActiveItem(null)}
-              >
-                <X size={16} />
-                Close
-              </button>
+              <div className="lightbox-controls">
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  aria-label="Previous image"
+                  onClick={() =>
+                    setActiveIndex((prev) => (prev - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length)
+                  }
+                >
+                  <ChevronLeft size={16} />
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  aria-label="Next image"
+                  onClick={() => setActiveIndex((prev) => (prev + 1) % GALLERY_ITEMS.length)}
+                >
+                  <ChevronRight size={16} />
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-solar btn-sm"
+                  onClick={() => setActiveIndex(null)}
+                >
+                  <X size={16} />
+                  Close
+                </button>
+              </div>
             </div>
           </div>
         </div>

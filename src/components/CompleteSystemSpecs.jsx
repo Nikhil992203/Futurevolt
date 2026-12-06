@@ -18,6 +18,7 @@ import {
   COMPLETE_SYSTEM_SPECS,
   SYSTEM_SPEC_CATEGORIES,
 } from '../data/siteData'
+import { RevealBlock, TiltGlassCard } from './ReactivePrimitives'
 
 const SPEC_ICON_MAP = {
   'solar-panels': SunMedium,
@@ -34,14 +35,24 @@ const SPEC_ICON_MAP = {
 
 export default function CompleteSystemSpecs() {
   const [activeCategory, setActiveCategory] = useState('all')
-  const [expandedIds, setExpandedIds] = useState(() =>
-    new Set(['solar-panels', 'solar-inverter', 'acdb-dcdb', 'earthing-lightning'])
-  )
+  const [expandedIds, setExpandedIds] = useState(() => new Set())
 
   const filteredSpecs =
     activeCategory === 'all'
       ? COMPLETE_SYSTEM_SPECS
       : COMPLETE_SYSTEM_SPECS.filter((item) => item.category === activeCategory)
+
+  const handleCategoryChange = (catId) => {
+    setActiveCategory(catId)
+    if (catId !== 'all') {
+      const catItems = COMPLETE_SYSTEM_SPECS.filter((item) => item.category === catId)
+      setExpandedIds((prev) => {
+        const next = new Set(prev)
+        catItems.forEach((item) => next.add(item.id))
+        return next
+      })
+    }
+  }
 
   const toggleExpand = (id) => {
     setExpandedIds((prev) => {
@@ -53,54 +64,64 @@ export default function CompleteSystemSpecs() {
   }
 
   const expandAll = () => {
-    setExpandedIds(new Set(filteredSpecs.map((item) => item.id)))
+    setExpandedIds((prev) => {
+      const next = new Set(prev)
+      filteredSpecs.forEach((item) => next.add(item.id))
+      return next
+    })
   }
 
   const collapseAll = () => {
-    setExpandedIds(new Set())
+    setExpandedIds((prev) => {
+      const next = new Set(prev)
+      filteredSpecs.forEach((item) => next.delete(item.id))
+      return next
+    })
   }
 
   return (
     <section id="components" className="section section-sunlit-ivory">
       <div className="container">
-        <div className="section-header">
+        <RevealBlock className="section-header">
           <span className="section-kicker">
             <Award size={14} />
-            10-Point Engineering Standard
+            10-Point Standard
           </span>
           <h2 className="section-title">Complete Solar System Installation</h2>
           <p className="section-subtitle">
-            At Future Volt Enterprises, we use quality components and reliable installation
-            materials to ensure the safety, durability and performance of every solar project.
+            Tap any component below to inspect certified Tier-1 brands, safety boxes, and
+            mounting standards.
           </p>
-        </div>
+        </RevealBlock>
 
         {/* Trusted Brand Partners Ribbon */}
-        <div className="partners-panel">
-          <div className="partners-group">
-            <span className="partners-label">Tier-1 Solar Panel Brands</span>
-            <div className="partners-pills">
-              {BRAND_PARTNERS.panels.map((brand) => (
-                <span key={brand} className="partner-chip panel-chip">
-                  {brand}
-                </span>
-              ))}
+        <RevealBlock delay={60}>
+          <TiltGlassCard className="partners-panel" maxTilt={4}>
+            <div className="partners-group">
+              <span className="partners-label">Tier-1 Solar Panel Brands</span>
+              <div className="partners-pills">
+                {BRAND_PARTNERS.panels.map((brand) => (
+                  <span key={brand} className="partner-chip panel-chip">
+                    {brand}
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
 
-          <div className="partners-divider" aria-hidden="true" />
+            <div className="partners-divider" aria-hidden="true" />
 
-          <div className="partners-group">
-            <span className="partners-label">Trusted Inverter Partners</span>
-            <div className="partners-pills">
-              {BRAND_PARTNERS.inverters.map((brand) => (
-                <span key={brand} className="partner-chip inverter-chip">
-                  {brand}
-                </span>
-              ))}
+            <div className="partners-group">
+              <span className="partners-label">Trusted Inverter Partners</span>
+              <div className="partners-pills">
+                {BRAND_PARTNERS.inverters.map((brand) => (
+                  <span key={brand} className="partner-chip inverter-chip">
+                    {brand}
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
-        </div>
+          </TiltGlassCard>
+        </RevealBlock>
 
         {/* Category Filter Tabs + Expand/Collapse Controls */}
         <div className="specs-toolbar">
@@ -112,7 +133,7 @@ export default function CompleteSystemSpecs() {
                 role="tab"
                 aria-selected={activeCategory === cat.id}
                 className={`spec-tab-btn ${activeCategory === cat.id ? 'active' : ''}`}
-                onClick={() => setActiveCategory(cat.id)}
+                onClick={() => handleCategoryChange(cat.id)}
               >
                 {cat.label}
               </button>
@@ -130,56 +151,67 @@ export default function CompleteSystemSpecs() {
           </div>
         </div>
 
-        {/* 10-Point Interactive System Cards */}
+        {/* 10-Point Compact Interactive Dropdown Cards */}
         <div className="specs-grid">
           {filteredSpecs.map((spec) => {
             const Icon = SPEC_ICON_MAP[spec.id] || SunMedium
-            const isOpen = expandedIds.has(spec.id) || activeCategory !== 'all'
+            const isOpen = expandedIds.has(spec.id)
 
             return (
               <article
                 key={spec.id}
+                id={`spec-card-${spec.id}`}
                 className={`spec-card ${isOpen ? 'is-open' : ''}`}
               >
                 <button
                   type="button"
                   className="spec-card-header"
                   aria-expanded={isOpen}
+                  aria-controls={`spec-panel-${spec.id}`}
                   onClick={() => toggleExpand(spec.id)}
                 >
                   <div className="spec-header-left">
                     <span className="spec-num-badge">{spec.number}</span>
                     <div className="spec-icon-box" aria-hidden="true">
-                      <Icon size={20} />
+                      <Icon size={19} />
                     </div>
                     <div className="spec-title-wrap">
                       <h3>{spec.title}</h3>
                       <p>{spec.subtitle}</p>
                     </div>
                   </div>
-                  <span className={`spec-chevron ${isOpen ? 'rotated' : ''}`} aria-hidden="true">
-                    <ChevronDown size={19} />
+                  <span
+                    className={`spec-chevron-pill ${isOpen ? 'rotated' : ''}`}
+                    aria-hidden="true"
+                  >
+                    <ChevronDown size={18} />
                   </span>
                 </button>
 
-                <div className="spec-brands-row">
-                  {spec.brands.map((tag) => (
-                    <span key={tag} className="spec-mini-tag">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+                <div
+                  id={`spec-panel-${spec.id}`}
+                  className={`spec-collapse-wrap ${isOpen ? 'open' : ''}`}
+                  aria-hidden={!isOpen}
+                >
+                  <div className="spec-collapse-inner">
+                    <div className="spec-brands-row">
+                      {spec.brands.map((tag) => (
+                        <span key={tag} className="spec-mini-tag">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
 
-                {isOpen && (
-                  <ul className="spec-detail-list">
-                    {spec.items.map((line) => (
-                      <li key={line}>
-                        <CheckCircle2 size={16} color="#059669" />
-                        <span>{line}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                    <ul className="spec-detail-list">
+                      {spec.items.map((line) => (
+                        <li key={line}>
+                          <CheckCircle2 size={16} color="#34d399" />
+                          <span>{line}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
               </article>
             )
           })}
