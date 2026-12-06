@@ -6,7 +6,7 @@ export default function InstallationGallery() {
   const [activeItem, setActiveItem] = useState(null)
 
   return (
-    <section id="gallery" className="section section-white">
+    <section id="gallery" className="section section-sunlit-ivory">
       <div className="container">
         <div className="section-header">
           <span className="section-kicker">Workmanship Showcase</span>

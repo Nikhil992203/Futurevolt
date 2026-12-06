@@ -13,9 +13,12 @@ export default function Footer() {
               <img src={COMPANY_INFO.logo} alt={COMPANY_INFO.companyName} />
             </div>
             <p className="footer-brand-desc">
-              {COMPANY_INFO.companyName} — {COMPANY_INFO.businessType}. Specializing in
-              premium rooftop solar panels, ACDB + DCDB inverter setups, anti-rust structure
-              protection, earthing rods, grip clamps, and cement block mounting.
+              {COMPANY_INFO.companyName} — {COMPANY_INFO.credentials}. Specializing in
+              Tier-1 solar panels, ACDB + DCDB inverter setups, GI anti-rust structures,
+              chemical earthing rods, grip clamps, and cement block mounting.
+            </p>
+            <p style={{ color: '#fbbf24', fontWeight: 700, fontSize: '0.92rem' }}>
+              {COMPANY_INFO.companyName.toUpperCase()} — {COMPANY_INFO.tagline}
             </p>
           </div>
 
@@ -27,6 +30,12 @@ export default function Footer() {
               </li>
               <li>
                 <a href="#solutions">Solar Solutions &amp; Safety</a>
+              </li>
+              <li>
+                <a href="#components">Complete 10-Point Specs</a>
+              </li>
+              <li>
+                <a href="#estimator">Savings Calculator</a>
               </li>
               <li>
                 <a href="#gallery">Rooftop Fittings Gallery</a>
@@ -52,9 +61,13 @@ export default function Footer() {
               </li>
               <li className="footer-contact-item">
                 <MapPin size={17} />
-                <div>
-                  {COMPANY_INFO.location} — PIN Code: {COMPANY_INFO.pinCode}
-                </div>
+                <a
+                  href={COMPANY_INFO.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {COMPANY_INFO.addressLine}
+                </a>
               </li>
               <li className="footer-contact-item">
                 <Phone size={17} />
@@ -84,7 +97,9 @@ export default function Footer() {
           <span>
             &copy; {year} {COMPANY_INFO.companyName}. All rights reserved.
           </span>
-          <span>Serving Malkapur, Buldhana &amp; Maharashtra ({COMPANY_INFO.pinCode})</span>
+          <span>
+            OFFICE HOUSE, Chaitanywadi, Malkapur, DIST: Buldhana, Maharashtra (PIN {COMPANY_INFO.pinCode})
+          </span>
         </div>
       </div>
     </footer>

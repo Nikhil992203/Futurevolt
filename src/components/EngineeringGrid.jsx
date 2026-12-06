@@ -20,16 +20,16 @@ const ICON_MAP = {
 
 export default function EngineeringGrid() {
   return (
-    <section id="solutions" className="section">
+    <section id="solutions" className="section section-nature-mint">
       <div className="container">
         <div className="section-header">
-          <span className="section-kicker">What We Deliver</span>
+          <span className="section-kicker">Complete Solar Craftsmanship</span>
           <h2 className="section-title">
             Built for Strong Rooftop Grip, Electrical Safety &amp; Zero Rust
           </h2>
           <p className="section-subtitle">
-            Every Future Volt Enterprises installation combines quality electrical contracting
-            with rock-solid mechanical rooftop fitting designed for Indian weather.
+            Every Future Volt Enterprises installation unites certified electrical contracting
+            with rock-solid mechanical rooftop fitting engineered for Indian weather.
           </p>
         </div>
 
@@ -51,7 +51,7 @@ export default function EngineeringGrid() {
                 <ul className="feature-list">
                   {item.highlights.map((point) => (
                     <li key={point}>
-                      <Check size={15} color="#004e9a" />
+                      <Check size={15} color="#059669" />
                       <span>{point}</span>
                     </li>
                   ))}
