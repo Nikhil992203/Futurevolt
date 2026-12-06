@@ -30,6 +30,31 @@ export const COMPANY_INFO = {
   emblem: satyamevaEmblem,
 }
 
+export const SYSTEM_SIZE_OPTIONS = [
+  '1 kW Residential Rooftop',
+  '1.5 kW Residential Rooftop',
+  '2 kW Residential Rooftop',
+  '2.5 kW Residential Rooftop',
+  '3 kW Residential Rooftop',
+  '3.5 kW Residential Rooftop',
+  '4 kW Home / Villa System',
+  '4.5 kW Home / Villa System',
+  '5 kW Home / Villa System',
+  '5.5 kW Home / Villa System',
+  '6 kW Home / Villa System',
+  '6.5 kW Home / Villa System',
+  '7 kW Home / Villa System',
+  '7.5 kW Commercial / Villa System',
+  '8 kW Commercial / Villa System',
+  '8.5 kW Commercial / Villa System',
+  '9 kW Commercial / Villa System',
+  '9.5 kW Commercial / Villa System',
+  '10 kW Commercial / Industrial',
+  '10.5 kW Commercial / Industrial',
+  '12+ kW Commercial / Industrial',
+  'Electrical Contracting / ACDB-DCDB / Earthing',
+]
+
 export const HERO_MEDIA = {
   background: natureHeroImg,
   rooftopShowcase: rooftopHeroImg,

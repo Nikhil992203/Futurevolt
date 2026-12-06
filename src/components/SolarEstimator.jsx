@@ -1,26 +1,25 @@
 import { useState } from 'react'
 import { ArrowRight, Leaf, Sun, TreePine } from 'lucide-react'
-import { HERO_MEDIA } from '../data/siteData'
+import { HERO_MEDIA, SYSTEM_SIZE_OPTIONS } from '../data/siteData'
 
 const BILL_PRESETS = [2000, 3500, 5000, 8000, 12000]
 
 export default function SolarEstimator({ onSelectPlan }) {
   const [monthlyBill, setMonthlyBill] = useState(3500)
 
-  const estimatedKw = Math.max(1, Math.min(12, Math.round(monthlyBill / 1150)))
-  const monthlyUnits = estimatedKw * 125
+  const rawKw = Math.max(1, Math.min(10.5, monthlyBill / 1150))
+  const estimatedKw = Math.round(rawKw * 2) / 2
+  const monthlyUnits = Math.round(estimatedKw * 125)
   const annualSavings = Math.round(estimatedKw * 125 * 12 * 8.5)
-  const roofAreaSqFt = estimatedKw * 90
+  const roofAreaSqFt = Math.round(estimatedKw * 90)
   const treesSaved = Math.round(estimatedKw * 18)
 
   const handleBookEstimate = () => {
-    let optionValue = '3 kW Residential Rooftop'
-    if (estimatedKw <= 2) optionValue = '2 kW Residential Rooftop'
-    else if (estimatedKw === 3) optionValue = '3 kW Residential Rooftop'
-    else if (estimatedKw <= 6) optionValue = '5 kW Home / Villa System'
-    else optionValue = '10 kW+ Commercial / Industrial'
+    const matchedOption =
+      SYSTEM_SIZE_OPTIONS.find((opt) => opt.startsWith(`${estimatedKw} kW`)) ||
+      '3 kW Residential Rooftop'
 
-    onSelectPlan(optionValue, monthlyBill, estimatedKw)
+    onSelectPlan(matchedOption, monthlyBill, estimatedKw)
     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
   }
 
